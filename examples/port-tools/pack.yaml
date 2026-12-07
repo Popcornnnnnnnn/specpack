@@ -6,5 +6,12 @@ regenerability:
   budget_days: 3
   budget_conversations: 40
   budget_tokens: 40000000
-  measured: []
+  measured:
+    - harness: "antigravity"
+      model: "gemini-4-neon-high"
+      surface: "Local Web Dashboard (Python 3 stdlib, Crisp Linear minimal)"
+      wall_time: "13m 02s"
+      conversations: 1
+      tokens: 2945945
+      invariants_percent: 100
 license: MIT

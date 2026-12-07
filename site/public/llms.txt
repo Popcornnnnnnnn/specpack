@@ -1,0 +1,16 @@
+# SpecPack v0.2 — Rebuildable Personal Software & Controlled A/B Benchmarks
+
+> Open-source the core invariants, hard-won dead ends, and Guided Taste Interview—not a frozen clone.
+
+## Machine-Readable Index
+- Registry JSON: https://specpack.popcornnn.xyz/registry.json
+- Format specification: https://github.com/Popcornnnnnnnn/specpack/blob/main/FORMAT.md
+- Empirical results ledger: https://github.com/Popcornnnnnnnn/specpack/blob/main/experiment/RESULTS.md
+
+## Verified Packs
+1. `port-tools` (12 Core Invariants, 8 documented OS/proxy traps)
+   - Pack: https://github.com/Popcornnnnnnnn/specpack/tree/main/examples/port-tools
+   - A/B Benchmark (antigravity / gemini-4-neon-high): Bare 1-sentence prompt 58.3%-66.7% (17m 06s, 98.1K output tokens, 5,714 LOC) vs SpecPack v0.2 100.0% (13m 02s, 69.6K output tokens, 3,840 LOC).
+2. `daily-brief` (9 Core Invariants, 8 documented feed/privacy/eval traps)
+   - Pack: https://github.com/Popcornnnnnnnn/daily-brief/tree/main/specpack
+   - A/B Benchmark (antigravity / gemini-4-neon-high): Bare 1-sentence prompt 44.4%-55.6% (10m 00s, 59.7K output tokens, 3,356 LOC) vs SpecPack v0.2 100.0% (8m 15s, 48.9K output tokens, 2,978 LOC).

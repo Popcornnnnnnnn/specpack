@@ -1,6 +1,6 @@
 # SpecPack — Rebuildable Personal Software, Not Clones
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · **[Live Benchmark & Blueprints](https://specpack.popcornnn.xyz/)**
 
 > Open-source the **recipe & invariants**, so each person gets *their* meal.
 
@@ -70,7 +70,18 @@ Can different agent harnesses, given **only a pack** (no original source code),
 build **distinct, personally tailored apps** that still preserve **every core
 invariant** cleanly and cheaply?
 
-Protocol and results log: [experiment/](experiment/)
+Protocol and results log: [experiment/](experiment/) · Live interactive report & machine-readable registry: **[specpack.popcornnn.xyz](https://specpack.popcornnn.xyz/)** ([`site/`](site/), [`registry.json`](site/public/registry.json), [`llms.txt`](site/public/llms.txt))
+
+### Controlled clean-room A/B summary
+
+Same model (`gemini-4-neon-high`), same isolated workspace, same black-box contract harness — comparing a **Bare 1-Sentence Prompt + neutral CLI schema** against a **SpecPack v0.2** pack:
+
+| Pack | Arm A (Bare Prompt) | Arm B (SpecPack v0.2) | Wall Time | Output Tokens | Code Size |
+| --- | --- | --- | --- | --- | --- |
+| **`port-tools`** (OS networking & safety) | `7/12` (`58.3%` raw / `66.7%` adj.) | **`12/12` (`100.0%`)** | `17m 06s` → **`13m 02s`** (`-24.0%`) | `98,115` → **`69,577`** (`-29.1%`) | `5,714` → **`3,840` LOC** (`-32.8%`) |
+| **`daily-brief`** (AI curation & privacy gate) | `4/9` (`44.4%` raw / `55.6%` adj.) | **`9/9` (`100.0%`)** | `10m 00s` → **`8m 15s`** (`-17.5%`) | `59,694` → **`48,889`** (`-18.1%`) | `3,356` → **`2,978` LOC** (`-11.3%`) |
+
+See full ledgers and failure autopsies in [experiment/RESULTS.md](experiment/RESULTS.md).
 
 1. Pick a real workflow/UI-rich tool (for example a local port & dev control plane).
 2. Harvest a compact pack from building it — stripping implementation lock-in down to invariants, dead ends, and taste calls.
