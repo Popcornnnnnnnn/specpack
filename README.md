@@ -18,6 +18,14 @@ Two agents rebuilding the same pack **should not produce identical twins**. They
 should protect the same core truths while differing freely in UI form factor,
 visual taste, stack, and extras.
 
+## Try it with your AI agent
+
+Hand a reference pack (or your own project) directly to **Claude Code, Codex, Cursor, or any coding agent**:
+
+```text
+Clone https://github.com/Popcornnnnnnnn/specpack and read FORMAT.md. Start from examples/port-tools/ (or ask me which pack I want to rebuild or harvest): run its SKILL.md Guided Taste Interview one question at a time before coding, build my tailored version while keeping every invariant in spec.md true, and verify it with eval/validate.py and the pack's tests.
+```
+
 ## What belongs in a SpecPack
 
 SpecPack makes the most sense for **regenerable, UI- or workflow-heavy personal

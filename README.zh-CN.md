@@ -12,6 +12,14 @@ SpecPack 探索的是另一种开源交付单元：
 
 两个智能体重建同一个配方包时，**不应该产出完全一样的双胞胎**。它们应当守住相同的核心事实，同时在 UI 形态、视觉品味、技术栈和附加功能上自由发挥。
 
+## 直接发给你的 AI Agent 试试
+
+把参考配方包（或你自己的项目）直接交给 **Claude Code、Codex、Cursor 或任意编程 Agent**：
+
+```text
+拉取 https://github.com/Popcornnnnnnnn/specpack 并阅读 FORMAT.md。从 examples/port-tools/ 开始（或先问我想重建/提炼哪个配方包）：写代码前先按 SKILL.md 的引导品味访谈一次问我一个问题，在守住 spec.md 全部核心不变量的前提下为我定制构建，并用 eval/validate.py 与对应测试套件完成验证。
+```
+
 ## 什么适合放进 SpecPack
 
 SpecPack 最适合**可重新生成、偏重 UI 或工作流的个人工具**（`< 3 天`、`< 50 次对话` 或 `< 50M tokens`）：
