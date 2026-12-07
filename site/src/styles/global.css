@@ -9,7 +9,7 @@
   --surface-muted: #efeae0;
   --ink: #171614;
   --ink-secondary: #4e4a44;
-  --ink-muted: #767067;
+  --ink-muted: #5f5a52;
   --border: #ddd6ca;
   --border-strong: #c4baa9;
   --accent: #9b2c2c;
@@ -28,7 +28,7 @@
   --surface-muted: #1f2329;
   --ink: #f1eee8;
   --ink-secondary: #bcb8b0;
-  --ink-muted: #8a867e;
+  --ink-muted: #9e9a92;
   --border: #2a2f36;
   --border-strong: #3c434d;
   --accent: #e06c65;
@@ -46,6 +46,12 @@ html {
   color: var(--ink);
   font-family: "Inter Variable", -apple-system, BlinkMacSystemFont, sans-serif;
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {

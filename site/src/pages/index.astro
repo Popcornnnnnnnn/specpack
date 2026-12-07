@@ -57,7 +57,7 @@ import { CASE_STUDIES, CROSS_HARNESS_LEDGER } from "../data/benchmark";
           <div class="font-mono-code text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Wall-Clock Speed</div>
           <div class="font-serif-display mt-1 text-2xl font-semibold sm:text-3xl">-18% to -24%</div>
           <p class="mt-1 text-xs leading-relaxed" style="color: var(--ink-secondary);">
-            126 lines of spec + dead ends stopped trial-and-error wandering before it started.
+            Compact invariants + documented dead ends stopped trial-and-error wandering before it started.
           </p>
         </div>
         <div class="paper-card p-4">
@@ -116,10 +116,13 @@ import { CASE_STUDIES, CROSS_HARNESS_LEDGER } from "../data/benchmark";
         <div role="tablist" aria-label="Benchmark cases" class="flex shrink-0 gap-2">
           {CASE_STUDIES.map((cs, idx) => (
             <button
+              id={`tab-${cs.id}`}
               type="button"
               role="tab"
               data-case-tab={cs.id}
               aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`panel-${cs.id}`}
+              tabindex={idx === 0 ? "0" : "-1"}
               class="tab-btn font-mono-code cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors"
             >
               {cs.name} ({cs.criteriaCount})
@@ -129,7 +132,13 @@ import { CASE_STUDIES, CROSS_HARNESS_LEDGER } from "../data/benchmark";
       </div>
 
       {CASE_STUDIES.map((cs, idx) => (
-        <div data-case-panel={cs.id} class={idx === 0 ? "mt-8 space-y-8" : "mt-8 hidden space-y-8"}>
+        <div
+          id={`panel-${cs.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${cs.id}`}
+          data-case-panel={cs.id}
+          class={idx === 0 ? "mt-8 space-y-8" : "mt-8 hidden space-y-8"}
+        >
           <!-- Metric Comparison Bars -->
           <div class="paper-card p-5 sm:p-6">
             <div class="flex flex-wrap items-baseline justify-between gap-2 border-b pb-4" style="border-color: var(--border);">
@@ -348,7 +357,7 @@ import { CASE_STUDIES, CROSS_HARNESS_LEDGER } from "../data/benchmark";
                     Copy prompt
                   </button>
                 </div>
-                <p class="font-mono-code text-[11px] leading-relaxed" style="color: var(--ink-secondary);">
+                <p class="copy-prompt-text font-mono-code text-[11px] leading-relaxed" style="color: var(--ink-secondary);">
                   {cs.copyPrompt}
                 </p>
               </div>
@@ -398,7 +407,10 @@ import { CASE_STUDIES, CROSS_HARNESS_LEDGER } from "../data/benchmark";
             <tbody>
               {CROSS_HARNESS_LEDGER.map((r) => (
                 <tr class="border-b last:border-b-0" style="border-color: var(--border);">
-                  <td class="px-4 py-2.5 font-mono-code" style="color: var(--ink-muted);">#{r.run}</td>
+                  <td class="px-4 py-2.5 font-mono-code" style="color: var(--ink-muted);">
+                    <div>#{r.run}</div>
+                    <div class="text-[10px]">{r.date}</div>
+                  </td>
                   <td class="px-4 py-2.5">
                     <div class="font-mono-code font-semibold">{r.pack}</div>
                     <div class="text-[11px]" style="color: var(--ink-muted);">{r.mode}</div>
@@ -500,47 +512,86 @@ import { CASE_STUDIES, CROSS_HARNESS_LEDGER } from "../data/benchmark";
   </footer>
 
   <script is:inline>
-    // Theme toggle
+    // Theme toggle with aria-pressed sync
     const themeBtn = document.getElementById("theme-toggle");
+    const syncThemeBtn = () => {
+      if (!themeBtn) return;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    };
+    syncThemeBtn();
     if (themeBtn) {
       themeBtn.addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme") || "light";
         const next = cur === "dark" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", next);
         localStorage.setItem("specpack-theme", next);
+        syncThemeBtn();
       });
     }
 
-    // Benchmark case tabs
-    const tabs = document.querySelectorAll("[data-case-tab]");
-    const panels = document.querySelectorAll("[data-case-panel]");
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const id = tab.getAttribute("data-case-tab");
-        tabs.forEach((t) => t.setAttribute("aria-selected", t.getAttribute("data-case-tab") === id ? "true" : "false"));
-        panels.forEach((p) => {
-          if (p.getAttribute("data-case-panel") === id) {
-            p.classList.remove("hidden");
-          } else {
-            p.classList.add("hidden");
-          }
-        });
+    // Benchmark case tabs (APG keyboard + click support)
+    const tabs = Array.from(document.querySelectorAll("[data-case-tab]"));
+    const panels = Array.from(document.querySelectorAll("[data-case-panel]"));
+    const activateTab = (tab, moveFocus) => {
+      const id = tab.getAttribute("data-case-tab");
+      tabs.forEach((t) => {
+        const active = t.getAttribute("data-case-tab") === id;
+        t.setAttribute("aria-selected", active ? "true" : "false");
+        t.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      panels.forEach((p) => {
+        if (p.getAttribute("data-case-panel") === id) {
+          p.classList.remove("hidden");
+        } else {
+          p.classList.add("hidden");
+        }
+      });
+      if (moveFocus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          activateTab(tabs[(index + 1) % tabs.length], true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activateTab(tabs[0], true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activateTab(tabs[tabs.length - 1], true);
+        }
       });
     });
 
-    // One-click copy prompt buttons
+    // One-click copy prompt buttons with real selection fallback
     document.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = btn.getAttribute("data-copy-text") || "";
+        const prev = btn.textContent;
         try {
           await navigator.clipboard.writeText(text);
-          const prev = btn.textContent;
           btn.textContent = "Copied!";
           setTimeout(() => {
             btn.textContent = prev;
           }, 1600);
         } catch {
-          btn.textContent = "Select & copy";
+          const promptEl = btn.closest("div")?.parentElement?.querySelector(".copy-prompt-text");
+          if (promptEl && window.getSelection) {
+            const range = document.createRange();
+            range.selectNodeContents(promptEl);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+          btn.textContent = "Selected — press ⌘C";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 2200);
         }
       });
     });

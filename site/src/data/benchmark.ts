@@ -47,7 +47,6 @@ export interface CaseStudy {
   armASilentFailures: string[];
   invariants: InvariantRow[];
   visualComparison: {
-    kind: "ab-screenshots" | "reference-surfaces";
     leftTitle: string;
     leftCaption: string;
     leftImage: string;
@@ -112,7 +111,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { id: "1.1", label: "IPv4/IPv6 discovery + bind scope clarity", armA: "pass", armB: "pass", note: "Both arms passed." },
       { id: "1.2", label: "Bounded probing separates HTML vs Swagger/DevTools/TCP", armA: "pass", armB: "pass", note: "Both arms passed." },
       { id: "1.3", label: "Conservative primary promotion (no Swagger noise)", armA: "fail", armB: "pass", note: "Arm A promoted any repo-scoped HTTP server to primary." },
-      { id: "2.1", label: "Secret-free Git attribution & toolchain ignore", armA: "pass", armB: "pass", note: "Passed synthetic node_modules check (Arm A still misattributed /opt/homebrew live)." },
+      { id: "2.1", label: "Secret-free Git attribution & toolchain ignore", armA: "pass", armB: "pass", note: "Passed synthetic node_modules harness check (out-of-harness live host inspection still caught Arm A misattributing /opt/homebrew)." },
       { id: "2.2", label: "Distinct Git worktree isolation", armA: "pass", armB: "pass", note: "Both arms kept main and linked worktrees separate." },
       { id: "2.3", label: "Container-published listener awareness & refusal", armA: "pass", armB: "pass", note: "Both arms passed." },
       { id: "3.1", label: "Loopback *.localhost HTTP/WS/SSE/IPv6 proxy", armA: "pass", armB: "pass", note: "Both arms passed with zero /etc/hosts edits." },
@@ -123,14 +122,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       { id: "4.3", label: "Verified port release & explicit --force escalation", armA: "credit", armB: "pass", note: "Arm A crashed on leading '-' token in Run 1; passed Run 2." },
     ],
     visualComparison: {
-      kind: "reference-surfaces",
       leftTitle: "Reference macOS Menu Bar (Light)",
       leftCaption:
         "Original SwiftUI + Go reference build shared strictly as moodboard inspiration—never pixel law.",
       leftImage: "/images/port-tools-menubar-light.png",
       rightTitle: "Reference macOS Menu Bar (Dark)",
       rightCaption:
-        "From the exact same 126-line spec, rebuilds produced Local Web Dashboards and Keyboard-First Terminal TUIs passing 12/12.",
+        "From the exact same 126-line pack (46-line spec + decisions + skill), rebuilds produced Local Web Dashboards and Keyboard-First Terminal TUIs passing 12/12.",
       rightImage: "/images/port-tools-menubar-dark.png",
     },
   },
@@ -195,14 +193,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       { id: "4.3", label: "Allowlist-only public export & fail-closed privacy gate", armA: "credit", armB: "pass", note: "Credited: Arm A caught leaks & wrote 0 files, only exited 0." },
     ],
     visualComparison: {
-      kind: "ab-screenshots",
       leftTitle: "Arm A — Bare 1-Sentence Prompt (4/9 raw · 5/9 adj)",
       leftCaption:
-        "Clean newspaper styling on the surface, yet omits pinned-commit provenance and coverage-gap disclosure while failing 4 backend integrity invariants.",
+        "Clean newspaper styling on the surface; while Arm A passed backend [2.2] JSON source_coverage, its rendered HTML omits pinned-commit provenance and visual coverage-gap banners while failing 4 backend integrity invariants.",
       leftImage: "/images/daily-brief-arm-a.png",
       rightTitle: "Arm B — SpecPack v0.2 Rebuild (9/9 = 100.0%)",
       rightCaption:
-        "Surfaces Pinned Commit SHA, 42-candidate partition accounting, 3/4 upstream coverage gap disclosure, Readback Verified badge, and full RSS/JSON/llms.txt.",
+        "Displays a 12-char short SHA in the header (backed by the full 40-char pinned SHA verified in manifest.json under [1.1]), 42-candidate partition accounting, 3/4 upstream coverage gap disclosure, Readback Verified badge, and full RSS/JSON/llms.txt.",
       rightImage: "/images/daily-brief-arm-b.png",
     },
   },
@@ -269,10 +266,10 @@ export const CROSS_HARNESS_LEDGER: LedgerRun[] = [
     mode: "A/B Control (Bare Prompt)",
     harness: "antigravity",
     model: "gemini-4-neon-high",
-    surface: "Local Web Dashboard (Light/Dark)",
+    surface: "Local Web Dashboard (Light)",
     wallTime: "17m 06s",
     tokens: "261K uncached (98K out)",
-    invariants: "58.3% (7/12) · R2 66.7%",
+    invariants: "58.3% (7/12) · Run 2 66.7%",
     passed: false,
   },
   {
@@ -313,6 +310,19 @@ export const CROSS_HARNESS_LEDGER: LedgerRun[] = [
     tokens: "unlogged (R1)",
     invariants: "100.0% (12/12)",
     passed: true,
+  },
+  {
+    run: 2,
+    date: "2026-11-23",
+    pack: "port-tools",
+    mode: "Cross-Harness R1 (SpecPack)",
+    harness: "chatgpt-codex",
+    model: "codex",
+    surface: "Local Web Dashboard + Terminal Inspector",
+    wallTime: "6m 20s",
+    tokens: "unlogged (R1)",
+    invariants: "66.7% (8/12)",
+    passed: false,
   },
   {
     run: 1,
