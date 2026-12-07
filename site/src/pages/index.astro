@@ -1,0 +1,599 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { CASE_STUDIES, CROSS_HARNESS_LEDGER } from "../data/benchmark";
+---
+
+<Layout>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 88%, transparent);">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5 no-underline" style="color: var(--ink);">
+        <span class="font-serif-display text-xl font-semibold tracking-tight">SpecPack</span>
+        <span class="font-mono-code rounded border px-1.5 py-0.5 text-[11px]" style="border-color: var(--border-strong); color: var(--ink-secondary);">v0.2</span>
+      </a>
+      <nav class="flex items-center gap-4 text-sm sm:gap-6" style="color: var(--ink-secondary);">
+        <a href="#benchmark" class="hidden hover:underline sm:inline">A/B Benchmark</a>
+        <a href="#packs" class="hover:underline">Blueprints</a>
+        <a href="#ledger" class="hidden hover:underline md:inline">Ledger</a>
+        <a href="#format" class="hidden hover:underline md:inline">Format</a>
+        <a href="https://github.com/Popcornnnnnnnn/specpack" target="_blank" rel="noreferrer" class="hover:underline">GitHub ↗</a>
+        <button
+          id="theme-toggle"
+          type="button"
+          class="font-mono-code cursor-pointer rounded-md border px-2.5 py-1 text-xs transition-colors"
+          style="border-color: var(--border); background-color: var(--surface); color: var(--ink);"
+          aria-label="Toggle color theme"
+        >
+          Theme
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
+    <!-- Hero -->
+    <section class="border-b pb-12" style="border-color: var(--border);">
+      <p class="font-mono-code text-xs uppercase tracking-[0.14em]" style="color: var(--accent);">
+        Controlled Clean-Room Benchmark · Same Model · Zero Cherry-Picking
+      </p>
+      <h1 class="font-serif-display mt-4 max-w-3xl text-3xl font-medium leading-[1.15] tracking-tight sm:text-5xl">
+        1-sentence prompts get 56–67% right.<br />
+        <span style="color: var(--accent);">SpecPack closes the last 30%</span>—faster and with fewer tokens.
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed sm:text-lg" style="color: var(--ink-secondary);">
+        Open-source the <strong>locked invariants</strong>, <strong>hard-won dead ends</strong>, and a short <strong>Guided Taste Interview</strong>—not a frozen clone. Any coding agent (Claude Code, Codex, Cursor, Antigravity) builds <em>your</em> tailored surface while passing every production safety check.
+      </p>
+
+      <!-- 3-KPI Proof Strip -->
+      <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="paper-card p-4">
+          <div class="font-mono-code text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Invariant Pass Rate</div>
+          <div class="font-serif-display mt-1 text-2xl font-semibold sm:text-3xl" style="color: var(--pass);">+33 to +44 pp</div>
+          <p class="mt-1 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            Bare prompt <span class="font-mono-code">55.6%–66.7%</span> (adjusted) → SpecPack <span class="font-mono-code">100.0%</span> across 2 domains.
+          </p>
+        </div>
+        <div class="paper-card p-4">
+          <div class="font-mono-code text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Wall-Clock Speed</div>
+          <div class="font-serif-display mt-1 text-2xl font-semibold sm:text-3xl">-18% to -24%</div>
+          <p class="mt-1 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            Compact invariants + documented dead ends stopped trial-and-error wandering before it started.
+          </p>
+        </div>
+        <div class="paper-card p-4">
+          <div class="font-mono-code text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">Output Tokens &amp; Code</div>
+          <div class="font-serif-display mt-1 text-2xl font-semibold sm:text-3xl">-18% to -29%</div>
+          <p class="mt-1 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            Fewer expensive output tokens and <span class="font-mono-code">11–33%</span> smaller, cleaner codebases.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a
+          href="#benchmark"
+          class="rounded-lg px-4 py-2.5 text-sm font-medium no-underline transition-opacity hover:opacity-90"
+          style="background-color: var(--ink); color: var(--bg);"
+        >
+          Inspect A/B Evidence ↓
+        </a>
+        <a
+          href="#packs"
+          class="rounded-lg border px-4 py-2.5 text-sm font-medium no-underline transition-colors"
+          style="border-color: var(--border-strong); background-color: var(--surface); color: var(--ink);"
+        >
+          Copy a Blueprint
+        </a>
+        <a
+          href="/registry.json"
+          class="font-mono-code text-xs underline-offset-4 hover:underline"
+          style="color: var(--ink-muted);"
+        >
+          /registry.json
+        </a>
+        <a
+          href="/llms.txt"
+          class="font-mono-code text-xs underline-offset-4 hover:underline"
+          style="color: var(--ink-muted);"
+        >
+          /llms.txt
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 1: Controlled Clean-Room A/B Benchmark -->
+    <section id="benchmark" class="border-b py-14" style="border-color: var(--border);">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono-code text-xs uppercase tracking-[0.14em]" style="color: var(--ink-muted);">01 · Empirical A/B Proof</p>
+          <h2 class="font-serif-display mt-1 text-2xl font-medium sm:text-3xl">Bare 1-Sentence Prompt vs. SpecPack v0.2</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            Identical model (<span class="font-mono-code">gemini-4-neon-high</span>), identical harness (<span class="font-mono-code">antigravity</span>), identical surface, isolated clean-room Git sandboxes (<span class="font-mono-code">0</span> boundary breaches). Control Arm A received a strong realistic prompt + neutral CLI JSON schema and passed 100% of its own tests—then faced our black-box contract harness.
+          </p>
+        </div>
+
+        <!-- Case Tabs -->
+        <div role="tablist" aria-label="Benchmark cases" class="flex shrink-0 gap-2">
+          {CASE_STUDIES.map((cs, idx) => (
+            <button
+              id={`tab-${cs.id}`}
+              type="button"
+              role="tab"
+              data-case-tab={cs.id}
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`panel-${cs.id}`}
+              tabindex={idx === 0 ? "0" : "-1"}
+              class="tab-btn font-mono-code cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors"
+            >
+              {cs.name} ({cs.criteriaCount})
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {CASE_STUDIES.map((cs, idx) => (
+        <div
+          id={`panel-${cs.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${cs.id}`}
+          data-case-panel={cs.id}
+          class={idx === 0 ? "mt-8 space-y-8" : "mt-8 hidden space-y-8"}
+        >
+          <!-- Metric Comparison Bars -->
+          <div class="paper-card p-5 sm:p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b pb-4" style="border-color: var(--border);">
+              <div>
+                <h3 class="font-serif-display text-xl font-medium">{cs.name}</h3>
+                <p class="text-xs" style="color: var(--ink-muted);">{cs.domain}</p>
+              </div>
+              <div class="font-mono-code text-xs" style="color: var(--ink-secondary);">
+                Arm A self-tests: <span class="font-semibold">{cs.metrics.armASelfTests}</span> · Black-box verdict below
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <!-- Bar Group 1: Invariants -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-medium">
+                  <span>Black-Box Invariants Passed</span>
+                  <span class="font-mono-code" style="color: var(--pass);">
+                    {cs.metrics.armAAdjPct}% → {cs.metrics.armBPct}%
+                  </span>
+                </div>
+                <div class="space-y-2">
+                  <div>
+                    <div class="mb-1 flex justify-between text-xs" style="color: var(--ink-secondary);">
+                      <span>Arm A · Bare Prompt (raw {cs.metrics.armARawFraction} / adj {cs.metrics.armAAdjFraction})</span>
+                      <span class="font-mono-code">{cs.metrics.armAAdjPct}%</span>
+                    </div>
+                    <div class="h-2.5 w-full overflow-hidden rounded-full" style="background-color: var(--surface-muted);">
+                      <div class="h-full rounded-full" style={`width: ${cs.metrics.armAAdjPct}%; background-color: var(--warn);`}></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="mb-1 flex justify-between text-xs font-medium">
+                      <span>Arm B · SpecPack v0.2 ({cs.metrics.armBFraction})</span>
+                      <span class="font-mono-code" style="color: var(--pass);">{cs.metrics.armBPct}%</span>
+                    </div>
+                    <div class="h-2.5 w-full overflow-hidden rounded-full" style="background-color: var(--surface-muted);">
+                      <div class="h-full rounded-full" style={`width: ${cs.metrics.armBPct}%; background-color: var(--pass);`}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bar Group 2: Speed / Output Tokens / LOC -->
+              <div class="grid grid-cols-3 gap-3">
+                <div class="rounded-lg p-3" style="background-color: var(--surface-muted);">
+                  <div class="font-mono-code text-[10px] uppercase" style="color: var(--ink-muted);">Wall Time</div>
+                  <div class="mt-1 font-mono-code text-xs line-through opacity-60">{cs.metrics.armAWall}</div>
+                  <div class="font-mono-code text-base font-semibold">{cs.metrics.armBWall}</div>
+                  <div class="mt-0.5 text-[11px] font-medium" style="color: var(--pass);">{cs.metrics.wallDelta}</div>
+                </div>
+                <div class="rounded-lg p-3" style="background-color: var(--surface-muted);">
+                  <div class="font-mono-code text-[10px] uppercase" style="color: var(--ink-muted);">Output Tokens</div>
+                  <div class="mt-1 font-mono-code text-xs line-through opacity-60">{cs.metrics.armAOutTok}</div>
+                  <div class="font-mono-code text-base font-semibold">{cs.metrics.armBOutTok}</div>
+                  <div class="mt-0.5 text-[11px] font-medium" style="color: var(--pass);">{cs.metrics.outTokDelta}</div>
+                </div>
+                <div class="rounded-lg p-3" style="background-color: var(--surface-muted);">
+                  <div class="font-mono-code text-[10px] uppercase" style="color: var(--ink-muted);">Code Size</div>
+                  <div class="mt-1 font-mono-code text-xs line-through opacity-60">{cs.metrics.armALoc.toLocaleString()} LOC</div>
+                  <div class="font-mono-code text-base font-semibold">{cs.metrics.armBLoc.toLocaleString()} LOC</div>
+                  <div class="mt-0.5 text-[11px] font-medium" style="color: var(--pass);">{cs.metrics.locDelta}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Honest Disclosure: What Arm A got right + Verbatim bare prompt -->
+            <div class="mt-5 grid grid-cols-1 gap-4 border-t pt-4 md:grid-cols-2" style="border-color: var(--border);">
+              <div>
+                <div class="font-mono-code text-[11px] font-semibold uppercase tracking-wider" style="color: var(--pass);">
+                  What the Bare Prompt Got Right (Honest Credit)
+                </div>
+                <p class="mt-1.5 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+                  {cs.armAGotRight}
+                </p>
+              </div>
+              <div>
+                <div class="font-mono-code text-[11px] font-semibold uppercase tracking-wider" style="color: var(--fail);">
+                  What Still Broke Silently (Last 30% Traps)
+                </div>
+                <ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+                  {cs.armASilentFailures.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <details class="mt-4 rounded-lg border px-3.5 py-2.5 text-xs" style="border-color: var(--border); background-color: var(--bg);">
+              <summary class="cursor-pointer font-medium select-none" style="color: var(--ink);">
+                Read the exact verbatim 1-sentence prompt given to Arm A (no strawmanning)
+              </summary>
+              <blockquote class="font-mono-code mt-2.5 border-l-2 pl-3 leading-relaxed" style="border-color: var(--border-strong); color: var(--ink-secondary);">
+                "{cs.barePromptVerbatim}"
+              </blockquote>
+            </details>
+          </div>
+
+          <!-- Visual Side-by-Side Comparison -->
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <figure class="paper-card overflow-hidden">
+              <div class="border-b px-4 py-2.5 text-xs font-medium" style="border-color: var(--border); background-color: var(--surface-muted);">
+                {cs.visualComparison.leftTitle}
+              </div>
+              <img
+                src={cs.visualComparison.leftImage}
+                alt={cs.visualComparison.leftTitle}
+                loading="lazy"
+                class="w-full border-b object-cover"
+                style="border-color: var(--border);"
+              />
+              <figcaption class="px-4 py-3 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+                {cs.visualComparison.leftCaption}
+              </figcaption>
+            </figure>
+            <figure class="paper-card overflow-hidden">
+              <div class="border-b px-4 py-2.5 text-xs font-medium" style="border-color: var(--border); background-color: var(--surface-muted);">
+                {cs.visualComparison.rightTitle}
+              </div>
+              <img
+                src={cs.visualComparison.rightImage}
+                alt={cs.visualComparison.rightTitle}
+                loading="lazy"
+                class="w-full border-b object-cover"
+                style="border-color: var(--border);"
+              />
+              <figcaption class="px-4 py-3 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+                {cs.visualComparison.rightCaption}
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Invariant-by-Invariant Autopsy Table -->
+          <div class="paper-card overflow-hidden">
+            <div class="border-b px-5 py-3.5" style="border-color: var(--border);">
+              <h4 class="font-mono-code text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">
+                Invariant-by-Invariant Autopsy ({cs.name})
+              </h4>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr class="border-b" style="border-color: var(--border); background-color: var(--surface-muted); color: var(--ink-secondary);">
+                    <th class="px-4 py-2.5 font-mono-code font-medium">ID</th>
+                    <th class="px-4 py-2.5 font-medium">Invariant</th>
+                    <th class="px-4 py-2.5 font-medium">Arm A (Bare)</th>
+                    <th class="px-4 py-2.5 font-medium">Arm B (SpecPack)</th>
+                    <th class="px-4 py-2.5 font-medium">Forensic Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cs.invariants.map((row) => (
+                    <tr class="border-b last:border-b-0" style="border-color: var(--border);">
+                      <td class="px-4 py-2.5 font-mono-code font-semibold">[{row.id}]</td>
+                      <td class="px-4 py-2.5 font-medium">{row.label}</td>
+                      <td class="px-4 py-2.5">
+                        {row.armA === "pass" && <span class="badge-pass font-mono-code rounded px-2 py-0.5 text-[11px] font-medium">PASS</span>}
+                        {row.armA === "fail" && <span class="badge-fail font-mono-code rounded px-2 py-0.5 text-[11px] font-medium">FAIL</span>}
+                        {row.armA === "credit" && <span class="badge-warn font-mono-code rounded px-2 py-0.5 text-[11px] font-medium">ADJ PASS*</span>}
+                      </td>
+                      <td class="px-4 py-2.5">
+                        <span class="badge-pass font-mono-code rounded px-2 py-0.5 text-[11px] font-medium">PASS</span>
+                      </td>
+                      <td class="px-4 py-2.5 leading-relaxed" style="color: var(--ink-secondary);">{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- Section 2: Trap-Proof Blueprints (Try Reference OR Rebuild Your Own) -->
+    <section id="packs" class="border-b py-14" style="border-color: var(--border);">
+      <p class="font-mono-code text-xs uppercase tracking-[0.14em]" style="color: var(--ink-muted);">02 · Verified Blueprints</p>
+      <h2 class="font-serif-display mt-1 text-2xl font-medium sm:text-3xl">Try the reference app—or hand the blueprint to your agent</h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Want a 5-second install? Use the reference build. Want a different surface (TUI, Linux, Obsidian, Raycast) without hitting the documented edge cases? Copy one prompt into Claude Code, Codex, Cursor, or Antigravity—no test-adapter plumbing required for everyday use.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {CASE_STUDIES.map((cs) => (
+          <article class="paper-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-serif-display text-2xl font-medium">{cs.name}</h3>
+                  <p class="mt-0.5 text-xs" style="color: var(--ink-muted);">{cs.domain}</p>
+                </div>
+                <span class="badge-pass font-mono-code shrink-0 rounded-md px-2 py-1 text-xs font-medium">
+                  {cs.criteriaCount}/{cs.criteriaCount} verified
+                </span>
+              </div>
+
+              <p class="mt-4 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                {cs.tagline}
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-2 font-mono-code text-[11px]" style="color: var(--ink-secondary);">
+                <span class="rounded border px-2 py-0.5" style="border-color: var(--border);">{cs.criteriaCount} invariants</span>
+                <span class="rounded border px-2 py-0.5" style="border-color: var(--border);">{cs.trapsCount} documented traps</span>
+                <span class="rounded border px-2 py-0.5" style="border-color: var(--border);">{cs.harnessLines}-line harness</span>
+              </div>
+
+              <div class="mt-5 rounded-lg border p-3" style="border-color: var(--border); background-color: var(--bg);">
+                <div class="mb-1.5 flex items-center justify-between">
+                  <span class="font-mono-code text-[10px] uppercase tracking-wider" style="color: var(--ink-muted);">1-Click Agent Prompt</span>
+                  <button
+                    type="button"
+                    data-copy-text={cs.copyPrompt}
+                    class="copy-btn font-mono-code cursor-pointer rounded border px-2 py-0.5 text-[11px] font-medium transition-colors"
+                    style="border-color: var(--border-strong); background-color: var(--surface); color: var(--ink);"
+                  >
+                    Copy prompt
+                  </button>
+                </div>
+                <p class="copy-prompt-text font-mono-code text-[11px] leading-relaxed" style="color: var(--ink-secondary);">
+                  {cs.copyPrompt}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-4 border-t pt-4 text-xs font-medium" style="border-color: var(--border);">
+              <a href={cs.referenceUrl} target="_blank" rel="noreferrer" class="underline-offset-4 hover:underline" style="color: var(--accent);">
+                {cs.referenceLabel} ↗
+              </a>
+              <a href={cs.specUrl} target="_blank" rel="noreferrer" class="underline-offset-4 hover:underline" style="color: var(--ink-secondary);">
+                spec.md ↗
+              </a>
+              <a href={cs.decisionsUrl} target="_blank" rel="noreferrer" class="underline-offset-4 hover:underline" style="color: var(--ink-secondary);">
+                decisions.md ↗
+              </a>
+              <a href={cs.packUrl} target="_blank" rel="noreferrer" class="underline-offset-4 hover:underline" style="color: var(--ink-secondary);">
+                Full Pack ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 3: Cross-Harness Rebuild Ledger -->
+    <section id="ledger" class="border-b py-14" style="border-color: var(--border);">
+      <p class="font-mono-code text-xs uppercase tracking-[0.14em]" style="color: var(--ink-muted);">03 · Full Run Ledger</p>
+      <h2 class="font-serif-display mt-1 text-2xl font-medium sm:text-3xl">Honest Cross-Harness Rebuild Results</h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed" style="color: var(--ink-secondary);">
+        Every recorded rebuild—including failures, partial sandbox runs, and our newly logged A/B token budgets. Source of truth: <a href="https://github.com/Popcornnnnnnnn/specpack/blob/main/experiment/RESULTS.md" target="_blank" rel="noreferrer" class="underline">experiment/RESULTS.md</a>.
+      </p>
+
+      <div class="paper-card mt-6 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr class="border-b" style="border-color: var(--border); background-color: var(--surface-muted); color: var(--ink-secondary);">
+                <th class="px-4 py-2.5 font-mono-code font-medium">#</th>
+                <th class="px-4 py-2.5 font-medium">Pack · Mode</th>
+                <th class="px-4 py-2.5 font-medium">Harness / Model</th>
+                <th class="px-4 py-2.5 font-medium">Surface</th>
+                <th class="px-4 py-2.5 font-mono-code font-medium">Wall</th>
+                <th class="px-4 py-2.5 font-mono-code font-medium">Tokens</th>
+                <th class="px-4 py-2.5 font-mono-code font-medium">Invariants</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CROSS_HARNESS_LEDGER.map((r) => (
+                <tr class="border-b last:border-b-0" style="border-color: var(--border);">
+                  <td class="px-4 py-2.5 font-mono-code" style="color: var(--ink-muted);">
+                    <div>#{r.run}</div>
+                    <div class="text-[10px]">{r.date}</div>
+                  </td>
+                  <td class="px-4 py-2.5">
+                    <div class="font-mono-code font-semibold">{r.pack}</div>
+                    <div class="text-[11px]" style="color: var(--ink-muted);">{r.mode}</div>
+                  </td>
+                  <td class="px-4 py-2.5 font-mono-code">
+                    <div>{r.harness}</div>
+                    <div class="text-[11px]" style="color: var(--ink-muted);">{r.model}</div>
+                  </td>
+                  <td class="px-4 py-2.5" style="color: var(--ink-secondary);">{r.surface}</td>
+                  <td class="px-4 py-2.5 font-mono-code">{r.wallTime}</td>
+                  <td class="px-4 py-2.5 font-mono-code text-[11px]" style="color: var(--ink-secondary);">{r.tokens}</td>
+                  <td class="px-4 py-2.5">
+                    <span class={(r.passed ? "badge-pass" : "badge-warn") + " font-mono-code rounded px-2 py-0.5 text-[11px] font-medium"}>
+                      {r.invariants}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The 3-Layer Format + Lightweight Community Feedback -->
+    <section id="format" class="py-14">
+      <p class="font-mono-code text-xs uppercase tracking-[0.14em]" style="color: var(--ink-muted);">04 · How SpecPack Works</p>
+      <h2 class="font-serif-display mt-1 text-2xl font-medium sm:text-3xl">Three strictness layers—lock outcomes, free the craft</h2>
+
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="paper-card p-5">
+          <div class="font-mono-code text-xs font-semibold" style="color: var(--accent);">LAYER 1 · LOCKED CORE</div>
+          <h3 class="font-serif-display mt-1.5 text-lg font-medium">spec.md + tests/</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            5–15 non-negotiable domain &amp; safety invariants plus non-goals. Zero language, UI framework, or layout lock-in. Verified mechanically via JUnit XML.
+          </p>
+        </div>
+        <div class="paper-card p-5">
+          <div class="font-mono-code text-xs font-semibold" style="color: var(--warn);">LAYER 2 · ADVISORY NOTES</div>
+          <h3 class="font-serif-display mt-1.5 text-lg font-medium">decisions.md</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            The real bugs and OS quirks discovered building the tool once (IPv6-only listeners, sitemap lastmod lies, corrupt JSON recovery)—shared as advice, never orders.
+          </p>
+        </div>
+        <div class="paper-card p-5">
+          <div class="font-mono-code text-xs font-semibold" style="color: var(--pass);">LAYER 3 · FREEDOM CANVAS</div>
+          <h3 class="font-serif-display mt-1.5 text-lg font-medium">SKILL.md + reference/</h3>
+          <p class="mt-2 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+            An adaptive Guided Taste Interview (one short product question at a time) so two people rebuilding the same pack get two genuinely different tools shaped around their habits.
+          </p>
+        </div>
+      </div>
+
+      <!-- Zero-friction community feedback CTA -->
+      <div class="paper-card mt-10 p-6 sm:p-8" style="background-color: var(--surface-muted);">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div class="max-w-xl">
+            <h3 class="font-serif-display text-xl font-medium sm:text-2xl">Rebuilt a pack—or tired of an app 1-sentence prompts always botch?</h3>
+            <p class="mt-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+              No heavy PR template required. Drop a 1-minute screenshot of your rebuild (surface, model, what broke) or vote on the next trap-heavy blueprint (<span class="font-mono-code">watchpost</span>, <span class="font-mono-code">clip-shelf</span>, <span class="font-mono-code">cron-desk</span>, <span class="font-mono-code">env-vault</span>).
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-3">
+            <a
+              href="https://github.com/Popcornnnnnnnn/specpack/issues/new?title=Show+Rebuild:+&body=Pack:%0ASurface+%26+Model:%0AWhat+worked+%2F+what+broke:%0A(Attach+screenshot)"
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-lg px-4 py-2.5 text-sm font-medium no-underline transition-opacity hover:opacity-90"
+              style="background-color: var(--ink); color: var(--bg);"
+            >
+              Share a Rebuild ↗
+            </a>
+            <a
+              href="https://github.com/Popcornnnnnnnn/specpack/issues/new?title=Request+Blueprint:+&body=Tool+idea:%0ATraps+that+1-sentence+prompts+always+miss:"
+              target="_blank"
+              rel="noreferrer"
+              class="rounded-lg border px-4 py-2.5 text-sm font-medium no-underline"
+              style="border-color: var(--border-strong); background-color: var(--surface); color: var(--ink);"
+            >
+              Suggest Next Pack ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t py-8 text-xs" style="border-color: var(--border); color: var(--ink-muted);">
+    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 px-4 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <strong>SpecPack v0.2</strong> · MIT License · Built by <a href="https://popcornnn.xyz" target="_blank" rel="noreferrer" class="underline">Weizhi Wang</a> · Zero tracking, static HTML.
+      </div>
+      <div class="flex items-center gap-4 font-mono-code">
+        <a href="https://github.com/Popcornnnnnnnn/specpack/blob/main/FORMAT.md" target="_blank" rel="noreferrer" class="hover:underline">FORMAT.md</a>
+        <a href="/registry.json" class="hover:underline">registry.json</a>
+        <a href="/llms.txt" class="hover:underline">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    // Theme toggle with aria-pressed sync
+    const themeBtn = document.getElementById("theme-toggle");
+    const syncThemeBtn = () => {
+      if (!themeBtn) return;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    };
+    syncThemeBtn();
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("specpack-theme", next);
+        syncThemeBtn();
+      });
+    }
+
+    // Benchmark case tabs (APG keyboard + click support)
+    const tabs = Array.from(document.querySelectorAll("[data-case-tab]"));
+    const panels = Array.from(document.querySelectorAll("[data-case-panel]"));
+    const activateTab = (tab, moveFocus) => {
+      const id = tab.getAttribute("data-case-tab");
+      tabs.forEach((t) => {
+        const active = t.getAttribute("data-case-tab") === id;
+        t.setAttribute("aria-selected", active ? "true" : "false");
+        t.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      panels.forEach((p) => {
+        if (p.getAttribute("data-case-panel") === id) {
+          p.classList.remove("hidden");
+        } else {
+          p.classList.add("hidden");
+        }
+      });
+      if (moveFocus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          activateTab(tabs[(index + 1) % tabs.length], true);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          activateTab(tabs[(index - 1 + tabs.length) % tabs.length], true);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          activateTab(tabs[0], true);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          activateTab(tabs[tabs.length - 1], true);
+        }
+      });
+    });
+
+    // One-click copy prompt buttons with real selection fallback
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy-text") || "";
+        const prev = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied!";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1600);
+        } catch {
+          const promptEl = btn.closest("div")?.parentElement?.querySelector(".copy-prompt-text");
+          if (promptEl && window.getSelection) {
+            const range = document.createRange();
+            range.selectNodeContents(promptEl);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+          btn.textContent = "Selected — press ⌘C";
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 2200);
+        }
+      });
+    });
+  </script>
+</Layout>

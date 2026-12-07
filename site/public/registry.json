@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.2",
+  "generated_at": "2026-12-07T15:35:00Z",
+  "site": "https://specpack.popcornnn.xyz",
+  "repository": "https://github.com/Popcornnnnnnnn/specpack",
+  "packs": [
+    {
+      "name": "port-tools",
+      "version": "1.0.0",
+      "format_version": "0.2",
+      "category": "Local OS Networking & Dev Control Plane",
+      "criteria_count": 12,
+      "traps_documented": 8,
+      "repo_url": "https://github.com/Popcornnnnnnnn/specpack/tree/main/examples/port-tools",
+      "reference_app_url": "https://port-tools.popcornnn.xyz",
+      "ab_benchmark": {
+        "date": "2026-12-07",
+        "harness": "antigravity",
+        "model": "gemini-4-neon-high",
+        "surface": "Local Web Dashboard (Python 3 stdlib)",
+        "control_raw_percent": 58.3,
+        "control_adjusted_percent": 66.7,
+        "specpack_percent": 100.0,
+        "control_wall_seconds": 1026,
+        "specpack_wall_seconds": 782,
+        "control_output_tokens": 98115,
+        "specpack_output_tokens": 69577,
+        "control_loc": 5714,
+        "specpack_loc": 3840
+      }
+    },
+    {
+      "name": "daily-brief",
+      "version": "1.0.0",
+      "format_version": "0.2",
+      "category": "AI News Acquisition, Receipts & Privacy Gate",
+      "criteria_count": 9,
+      "traps_documented": 8,
+      "repo_url": "https://github.com/Popcornnnnnnnn/daily-brief/tree/main/specpack",
+      "reference_app_url": "https://brief.popcornnn.xyz",
+      "ab_benchmark": {
+        "date": "2026-12-07",
+        "harness": "antigravity",
+        "model": "gemini-4-neon-high",
+        "surface": "Warm-Paper Static Editorial Broadsheet (Python 3 stdlib)",
+        "control_raw_percent": 44.4,
+        "control_adjusted_percent": 55.6,
+        "specpack_percent": 100.0,
+        "control_wall_seconds": 600,
+        "specpack_wall_seconds": 495,
+        "control_output_tokens": 59694,
+        "specpack_output_tokens": 48889,
+        "control_loc": 3356,
+        "specpack_loc": 2978
+      }
+    }
+  ]
+}
